@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PowerTeam 接龍｜BNI 資源媒合</title>
+<title>五大產業鏈選組｜BNI 華都更分會</title>
 <script>
 /* LINE 內建瀏覽器自動跳手機系統瀏覽器（共用自 from.html commit 4ad9e8e）。
    LINE WebView 的 UA 含 "Line/"，偵測到就補 openExternalBrowser=1 再跳轉，
@@ -27,12 +27,12 @@
     --bg-soft: #16140f;
     --paper: #1c1a14;
     --ink: #ede6d3;
-    --ink-dim: #9a917a;
+    --ink-dim: #c3baa6;
     --gold: #c9a961;
     --gold-bright: #e8c97a;
     --gold-deep: #8a7440;
     --crimson: #b04a3a;
-    --line: #2a261c;
+    --line: #49402e;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,7 +67,7 @@
   .container {
     max-width: 880px;
     margin: 0 auto;
-    padding: 60px 24px 120px;
+    padding: 38px 24px 100px;
     position: relative;
     z-index: 2;
   }
@@ -75,9 +75,9 @@
   /* HEADER */
   header {
     text-align: center;
-    padding-bottom: 60px;
+    padding-bottom: 32px;
     border-bottom: 1px solid var(--line);
-    margin-bottom: 60px;
+    margin-bottom: 32px;
     position: relative;
   }
 
@@ -99,7 +99,7 @@
   h1 {
     font-family: 'Noto Serif TC', serif;
     font-weight: 900;
-    font-size: clamp(36px, 6vw, 56px);
+    font-size: clamp(28px, 6vw, 48px);
     line-height: 1.15;
     letter-spacing: -0.01em;
     margin-bottom: 24px;
@@ -117,22 +117,42 @@
     line-height: 1.8;
   }
 
-  .deadline {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 8px 20px;
-    border: 1px solid var(--gold-deep);
-    color: var(--gold-bright);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 16px;
-    letter-spacing: 0.1em;
+  .island-cta, .island-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 6px;
   }
+  .island-cta {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: var(--gold-bright);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .island-cta:hover { background: var(--ink); }
+  .island-link { color: var(--gold-bright); font-size: 14px; padding: 8px 14px; }
+  .island-link:hover { background: var(--bg-soft); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .subtitle strong { color: var(--ink); }
+  .chain-schedule { font-size: 14px; color: var(--ink); font-weight: 400; margin-bottom: 16px; }
+  .chain-schedule span { display: inline-block; }
+  .chain-leader, .chain-schedule { line-height: 1.65; }
+  .chain:has(.vote-btn.active) { border-color: var(--gold); }
+  .bar-jump { color: var(--gold-bright); font-size: 14px; text-underline-offset: 4px; padding: 8px 0; }
+  .bar-jump[hidden] { display:none; }
+  #userName, #submitSection { scroll-margin-top: 100px; }
 
   /* NAME INPUT */
   .identity {
     background: var(--paper);
     border: 1px solid var(--line);
-    padding: 28px 32px;
+    padding: 16px 24px;
     margin-bottom: 48px;
     display: flex;
     align-items: center;
@@ -151,7 +171,7 @@
 
   .identity input {
     flex: 1;
-    min-width: 200px;
+    min-width: 135px;
     background: transparent;
     border: none;
     border-bottom: 1px solid var(--gold-deep);
@@ -169,41 +189,20 @@
 
   .identity input::placeholder {
     color: var(--ink-dim);
-    opacity: 0.5;
-  }
-
-  /* LEGEND */
-  .legend {
-    display: flex;
-    gap: 32px;
-    justify-content: center;
-    margin-bottom: 40px;
-    font-size: 14px;
-    color: var(--ink-dim);
-    flex-wrap: wrap;
-  }
-
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .legend-icon {
-    font-size: 18px;
+    opacity: 0.85;
   }
 
   /* CHAIN CARDS */
   .chains {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 36px;
   }
 
   .chain {
     background: var(--paper);
     border: 1px solid var(--line);
-    padding: 36px 32px;
+    padding: 24px 28px;
     position: relative;
     transition: border-color 0.4s, transform 0.4s;
   }
@@ -250,8 +249,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 18px;
-    font-size: 13px;
+    margin-bottom: 3px;
+    font-size: 14px;
   }
 
   .chain-leader-label {
@@ -299,7 +298,10 @@
     background: transparent;
     border: 1px solid var(--line);
     color: var(--ink-dim);
-    padding: 14px 18px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    min-height: 46px;
+    border-color: var(--gold-deep);
     font-family: 'Noto Sans TC', sans-serif;
     font-size: 14px;
     font-weight: 400;
@@ -502,14 +504,22 @@
 
   /* Mobile */
   @media (max-width: 600px) {
-    .container { padding: 40px 16px 80px; }
-    .chain { padding: 28px 22px; }
+    .container { padding: 26px 16px 80px; }
+    .chain { padding: 20px 16px; }
+    .eyebrow { font-size: 14px; letter-spacing: .07em; }
+    .eyebrow::before, .eyebrow::after { margin: 0 6px; }
+    .island-cta { font-size: 15px; padding: 11px 14px; }
+    .chain-tags { gap: 6px; margin-bottom: 16px; }
+    .chain-tag { padding: 3px 8px; }
+    .chain-title { line-height: 1.45; }
     .chain-marker { left: 22px; }
     .chain-title { font-size: 20px; }
-    .chain-actions { flex-direction: column; }
-    .identity { padding: 22px; }
+    .chain-actions { gap: 6px; padding-top: 14px; }
+    .island-link, .vote-btn { flex: 1; font-size: 14px; padding: 8px 2px; gap: 3px; letter-spacing: 0; }
+    .identity { padding: 12px 14px; gap: 10px; margin-bottom: 34px; }
+    .identity input { font-size: 16px; width: 100%; }
     .sticky-bar { padding: 10px 16px 11px; }
-    .sticky-bar-inner { flex-direction: column; align-items: flex-start; gap: 5px; }
+    .sticky-bar-inner { gap: 6px; }
     .sticky-bar-selections { gap: 12px; }
     .sticky-bar-hint { white-space: normal; color: var(--gold-bright); font-size: 12px; }
   }
@@ -539,27 +549,30 @@
 </head>
 <body>
 <div class="hua-home-navigation" role="navigation" aria-label="華都更網站導覽">
-  <a class="hua-home-link" href="https://hua-urban.github.io/">← 回華都更首頁</a>
+  <a class="hua-home-link" href="https://hua-urban.com/">← 回華都更首頁</a>
 </div>
 
 <div class="container">
   <header>
     <div class="eyebrow">BNI Hua Urban+ Power Team</div>
-    <h1>五條鏈<br>共構彼此事業</h1>
-    <p class="subtitle">繼上次九宮格工作坊後，我們彙整出 5 條 PowerTeam 鏈。<br>請選出你<strong>最想加入的產業鏈群組</strong>（最多 2 組），找到屬於你的成案夥伴。</p>
-    <div class="deadline">6 / 6（五）23:59 截止</div>
+    <h1>五大產業鏈選組</h1>
+    <p class="subtitle">依您的專業與興趣，選擇想加入的產業鏈，<strong>最多選 2 組</strong>。<br>送出後，組長會再邀請您加入該組的 LINE 群組。</p>
+    <a class="island-cta" href="/industry-islands/" target="_blank" rel="noopener noreferrer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7z"/></svg>
+      探索五大產業鏈動態島 <span aria-hidden="true">↗</span>
+    </a>
   </header>
 
   <div class="identity">
-    <span class="identity-label">您的大名</span>
-    <input type="text" id="userName" placeholder="請輸入姓名後再勾選" autocomplete="off">
+    <label class="identity-label" for="userName">會員姓名</label>
+    <input type="text" id="userName" placeholder="請輸入中文姓名" autocomplete="name">
   </div>
 
   <div class="chains" id="chainsContainer"></div>
 
-  <div class="submit-section">
-    <button class="submit-btn" id="submitBtn" disabled>送出</button>
-    <div class="status-msg" id="statusMsg"></div>
+  <div class="submit-section" id="submitSection">
+    <button class="submit-btn" id="submitBtn" disabled>送出選組意願</button>
+    <div class="status-msg" id="statusMsg" role="status"></div>
   </div>
 </div>
 
@@ -567,59 +580,96 @@
 <div class="sticky-bar" id="stickyBar">
   <div class="sticky-bar-inner">
     <div class="sticky-bar-item">
-      <span class="sticky-bar-label">我想加入的群組：</span>
-      <span class="sticky-bar-value" id="barGroups">尚未選擇</span>
+      <span class="sticky-bar-label">已選組別</span>
+      <span class="sticky-bar-value" id="barGroups" aria-live="polite">尚未選擇</span>
+    </div>
+    <div>
+      <a class="bar-jump" id="barJump" href="#submitSection" hidden>前往送出 ↓</a>
     </div>
   </div>
 </div>
 
+<script defer src="/assets/site-content.js?v=20261218"></script>
 <script>
-/* ============================================================
-   ⬇⬇⬇  只有這一行需要你動！  ⬇⬇⬇
-   把下面引號中的內容，換成你的 Google Apps Script 網頁應用程式網址
-   （教學文件 STEP 2 會教你怎麼拿到這串網址，長得像
-    https://script.google.com/macros/s/AKfycb..../exec ）
-   ============================================================ */
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwh3AL58xj7YB9ZJ-45mJ6Q2AV9tKCG7BZyjICrJN_kmOwY6rUptohEqTxF2_MKoRjE/exec";
-/* ============================================================
-   ⬆⬆⬆  只有這一行需要你動！  ⬆⬆⬆
-   ============================================================ */
-
+// Shared Groups settings update this offline fallback without changing the selected codes.
 const CHAINS = [
   {
-    code: 'A',
-    title: '地主改建整合鏈',
-    tagline: '案源整合 × 地主召集 × 建商媒合 × 成案推動',
-    tags: ['地主召集', '危老都更', '案源開發', '土地整合', '土建融資源', '工程營造'],
-    leader: '柳慧燕'
+    "code": "A",
+    "name": "地主改建整合鏈",
+    "leader": "柳慧燕",
+    "schedule": "每月第 1、3 個週四・線上 21:00–22:00",
+    "tagline": "社區想改建，如何整合地主意見、評估可行性，找到合適的建築與工程夥伴？",
+    "tags": [
+      "地主整合",
+      "產權與估價",
+      "建築規劃",
+      "契約法律",
+      "改建融資",
+      "營建材料"
+    ]
   },
   {
-    code: 'B',
-    title: '老屋現金流升級鏈',
-    tagline: '翻新延壽 × 包租代管 × 收益設計',
-    tags: ['老屋翻新', '老屋延壽', '包租代管', '合法隔套', '月短租', '閒置物業活化'],
-    leader: '陳靖薇'
+    "code": "B",
+    "name": "老屋現金流升級鏈",
+    "leader": "陳靖薇",
+    "schedule": "每月第 2、4 個週五・線上 21:00–22:00",
+    "tagline": "屋主有一間閒置老屋，從評估修繕費用、找房客到日常管理，怎麼讓租金收入更穩定？",
+    "tags": [
+      "房源評估",
+      "資金規劃",
+      "租賃合約",
+      "修繕工程",
+      "定位招租",
+      "包租代管",
+      "清潔維護"
+    ]
   },
   {
-    code: 'C',
-    title: '高齡安居 x 資產傳承產業鏈',
-    tagline: '高齡安居 × 資產傳承 × 樂齡住宅 × 長照整合',
-    tags: ['家族信託', '傳承規劃', '稅務規劃', '退休理財', '投資配置', '高齡住宅', '醫療宅', '長照整合', '無障礙住宅'],
-    leader: '王春雄'
+    "code": "C",
+    "name": "高齡安居x資產傳承產業鏈",
+    "leader": "王春雄Jayson",
+    "schedule": "每月第 2、4 個週一・線上 21:00–22:00",
+    "tagline": "家中長輩想住得安心，如何兼顧居家動線、照護需求與家庭資產傳承？",
+    "tags": [
+      "退休與傳承",
+      "產權釐清",
+      "房產活化",
+      "房貸規劃",
+      "安居設計",
+      "電梯與長照"
+    ]
   },
   {
-    code: 'D',
-    title: '商用不動產升級鏈',
-    tagline: '商空升級 × 廠房建置 × 招商活化 × 倉儲物流',
-    tags: ['商空設計', '品牌展店', '商圈活化', '辦公室升級', '企業貸款', '工業空間', '建廠', '廠房升級', 'ESG', '倉儲物流'],
-    leader: '陳向柔'
+    "code": "D",
+    "name": "商用不動產升級鏈",
+    "leader": "陳向柔Naomi",
+    "schedule": "每月第 2、4 個週二・線上 21:00–22:00",
+    "tagline": "企業要搬辦公室、開店或設廠，如何從選址、空間設計一路安排到進駐營運？",
+    "tags": [
+      "選址租賃",
+      "品牌設計",
+      "建材工程",
+      "節能通風",
+      "智慧倉儲",
+      "數位管理"
+    ]
   },
   {
-    code: 'E',
-    title: '房產金融Ｘ品牌經營鏈',
-    tagline: '小白財商 × 自住房 × 建案成交',
-    tags: ['財商課', '買房教育', '天賦分析', '職涯規劃', '首購', '裝修', '生活升級需求'],
-    leader: '張瓊安'
+    "code": "E",
+    "name": "房產金融Ｘ品牌經營鏈",
+    "leader": "洪嘉璿（左左）",
+    "schedule": "每月第 1、3 個週二・線上 20:30–21:30",
+    "tagline": "從個人購屋到企業拓展，如何結合房產與資金規劃，找到品牌經營和人才發展的夥伴？",
+    "tags": [
+      "房產交易",
+      "海外資源",
+      "土地與廠房",
+      "工業設備",
+      "風險與財務",
+      "AI 商務",
+      "人才與共學"
+    ]
   }
 ];
 
@@ -629,12 +679,16 @@ const submitBtn = document.getElementById('submitBtn');
 const statusMsg = document.getElementById('statusMsg');
 const barGroups = document.getElementById('barGroups');
 
+const barJump = document.getElementById('barJump');
 function updateStatusBar() {
+  barJump.hidden = !selectedGroups.size;
+  barJump.href = userNameInput.value.trim() ? '#submitSection' : '#userName';
+  barJump.textContent = userNameInput.value.trim() ? '前往送出 ↓' : '填寫姓名';
   if (selectedGroups.size === 0) {
     barGroups.textContent = '尚未選擇';
     barGroups.className = 'sticky-bar-value';
   } else {
-    const titles = [...selectedGroups].map(code => CHAINS.find(c => c.code === code).title);
+    const titles = [...selectedGroups].sort().map(code => code + ' 組');
     barGroups.textContent = titles.join('、');
     barGroups.className = 'sticky-bar-value chosen';
   }
@@ -668,6 +722,7 @@ function showToast(text) {
 
   const el = document.createElement('div');
   el.className = 'toast';
+  el.setAttribute('role','status');
   el.textContent = text;
   document.body.appendChild(el);
   _toastEl = el;
@@ -686,24 +741,26 @@ function showToast(text) {
 function renderChains() {
   const container = document.getElementById('chainsContainer');
   container.innerHTML = CHAINS.map(c => `
-    <div class="chain">
+    <article class="chain" id="group-${c.code}">
       <div class="chain-marker"><span class="chain-letter">${c.code}</span></div>
-      <h2 class="chain-title">${c.title}</h2>
+      <h2 class="chain-title">${c.name}</h2>
       <div class="chain-tagline">${c.tagline}</div>
       <div class="chain-leader">
         <span class="chain-leader-label">組長</span>
         <span class="chain-leader-sep">｜</span>
         <span class="chain-leader-name">${c.leader}</span>
       </div>
+      <div class="chain-schedule">${c.schedule}</div>
       <div class="chain-tags">
         ${c.tags.map(t => `<span class="chain-tag">${t}</span>`).join('')}
       </div>
       <div class="chain-actions">
-        <button class="vote-btn" data-chain="${c.code}">
-          <span class="icon">＋</span><span class="btn-label">我想加入這組</span>
+        <a class="island-link" href="/industry-islands/${c.code.toLowerCase()}/" target="_blank" rel="noopener noreferrer">${c.code} 組動態島 <span aria-hidden="true">↗</span></a>
+        <button type="button" class="vote-btn" data-chain="${c.code}" aria-pressed="false" aria-label="選擇 ${c.code} 組">
+          <span class="icon">＋</span><span class="btn-label">選擇這組</span>
         </button>
       </div>
-    </div>
+    </article>
   `).join('');
 
   document.querySelectorAll('.vote-btn').forEach(btn => {
@@ -714,7 +771,7 @@ function renderChains() {
         selectedGroups.delete(chain);
         btn.classList.remove('active');
         btn.querySelector('.icon').textContent = '＋';
-        btn.querySelector('.btn-label').textContent = '我想加入這組';
+        btn.querySelector('.btn-label').textContent = '選擇這組';
       } else if (selectedGroups.size >= 2) {
         // 已選 2 個，擋住
         showToast('最多選 2 個群組喔～');
@@ -724,8 +781,9 @@ function renderChains() {
         selectedGroups.add(chain);
         btn.classList.add('active');
         btn.querySelector('.icon').textContent = '✓';
-        btn.querySelector('.btn-label').textContent = '已選這組';
+        btn.querySelector('.btn-label').textContent = '已選擇';
       }
+      btn.setAttribute('aria-pressed',String(selectedGroups.has(chain)));
       checkCanSubmit();
       updateStatusBar();
     });
@@ -751,12 +809,12 @@ function showStatus(text, cls, autoClear) {
   }
 }
 
-userNameInput.addEventListener('input', checkCanSubmit);
+userNameInput.addEventListener('input', () => { checkCanSubmit(); updateStatusBar(); });
 
 // Submit → 送到 Google Apps Script，由它寫進 Google Sheet
 submitBtn.addEventListener('click', async () => {
   const name = userNameInput.value.trim();
-  if (!name) return;
+  if (!name || !selectedGroups.size || selectedGroups.size > 2 || submitBtn.disabled) return;
 
   if (SCRIPT_URL.indexOf('PASTE_YOUR') !== -1) {
     showStatus('⚠️ 系統尚未設定完成（管理者：請貼上 Apps Script 網址）', 'error');
@@ -770,7 +828,9 @@ submitBtn.addEventListener('click', async () => {
   };
 
   submitBtn.disabled = true;
-  showStatus('送出中...');
+  userNameInput.disabled = true;
+  document.querySelectorAll('.vote-btn').forEach(b => b.disabled = true);
+  showStatus('送出中…');
 
   try {
     // 用 text/plain 避免瀏覽器對 Apps Script 發出 CORS 預檢請求，
@@ -783,14 +843,15 @@ submitBtn.addEventListener('click', async () => {
     });
 
     // no-cors 模式下無法讀取回應內容，只要 fetch 沒拋錯就視為送達。
-    showStatus('✓ 已送出！感謝 ' + name + ' 的參與', 'success', 6000);
+    showStatus('已送出 ' + submission.groups.join('、') + ' 組的選組意願，請留意組長的 LINE 邀請。', 'success');
 
     // Reset
     selectedGroups = new Set();
     document.querySelectorAll('.vote-btn').forEach(b => {
       b.classList.remove('active');
+      b.setAttribute('aria-pressed','false');
       b.querySelector('.icon').textContent = '＋';
-      b.querySelector('.btn-label').textContent = '我想加入這組';
+      b.querySelector('.btn-label').textContent = '選擇這組';
     });
     userNameInput.value = '';
     submitBtn.disabled = true;
@@ -798,11 +859,30 @@ submitBtn.addEventListener('click', async () => {
   } catch (err) {
     console.error(err);
     showStatus('送出失敗，請檢查網路後再按一次送出', 'error');
-    submitBtn.disabled = false;
+  } finally {
+    userNameInput.disabled = false;
+    document.querySelectorAll('.vote-btn').forEach(b => b.disabled = false);
+    checkCanSubmit();
   }
 });
 
 renderChains();
+// 同步官網 Groups，讀取失敗時仍能用內建資料選組。只寫文字，避免重建使用者已選的項目。
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!window.HuaSiteContent) return;
+  try {
+    const {groups} = await HuaSiteContent.load();
+    for (const group of groups) {
+      const card = document.getElementById('group-' + group.code);
+      if (!card) continue;
+      for (const [field, selector] of [['name','.chain-title'],['leader','.chain-leader-name'],['schedule','.chain-schedule']]) {
+        if (group[field].trim()) card.querySelector(selector).textContent = group[field];
+      }
+    }
+  } catch (error) {
+    console.warn('暫時無法同步組聚資料，顯示上次確認的內容。');
+  }
+});
 </script>
 
 </body>
